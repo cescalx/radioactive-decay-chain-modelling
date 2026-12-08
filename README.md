@@ -25,15 +25,7 @@ The principal objectives of this investigation are:
 
 The simplified decay sequence investigated in this project is:
 
-$$
-{}^{234}\mathrm{Th}
-\rightarrow {}^{234m}\mathrm{Pa}
-\rightarrow {}^{234}\mathrm{Pa}
-\rightarrow {}^{234}\mathrm{U}
-\rightarrow {}^{230}\mathrm{Th}
-\rightarrow {}^{226}\mathrm{Ra}
-\rightarrow {}^{222}\mathrm{Rn}
-$$
+$$ {}^{234}\mathrm{Th}\rightarrow{}^{234m}\mathrm{Pa}\rightarrow{}^{234}\mathrm{Pa}\rightarrow{}^{234}\mathrm{U}\rightarrow{}^{230}\mathrm{Th}\rightarrow{}^{226}\mathrm{Ra}\rightarrow{}^{222}\mathrm{Rn} $$
 
 The initial system consists of 1 g of thorium-234, with no daughter isotopes present.
 
@@ -59,9 +51,7 @@ This investigation uses a simplified sequential decay model rather than the comp
 
 The initial number of radioactive nuclei is calculated using:
 
-$$
-N_1(0)=\frac{m}{M}N_A
-$$
+$$ N_1(0)=\frac{m}{M}N_A $$
 
 where:
 
@@ -73,9 +63,7 @@ where:
 
 The decay constant of each isotope is determined from its half-life:
 
-$$
-\lambda_i=\frac{\ln 2}{t_{1/2,i}}
-$$
+$$ \lambda_i=\frac{\ln 2}{t_{1/2,i}} $$
 
 The decay constant determines the probability of radioactive decay per unit time.
 
@@ -83,17 +71,11 @@ The decay constant determines the probability of radioactive decay per unit time
 
 The parent isotope population evolves according to:
 
-$$
-\frac{dN_1}{dt}=-\lambda_1N_1
-$$
+$$ \frac{dN_1}{dt}=-\lambda_1N_1 $$
 
 For subsequent isotopes in the simplified sequential chain:
 
-$$
-\frac{dN_i}{dt}
-=
-\lambda_{i-1}N_{i-1}-\lambda_iN_i
-$$
+$$ \frac{dN_i}{dt}=\lambda_{i-1}N_{i-1}-\lambda_iN_i $$
 
 The first term represents production through the decay of the preceding isotope, while the second represents the loss of nuclei through radioactive decay.
 
@@ -101,15 +83,7 @@ The first term represents production through the decay of the preceding isotope,
 
 For an initially pure parent isotope and distinct decay constants, the analytical solution for the population of the nth isotope is:
 
-$$
-N_n(t)=
-N_1(0)
-\left(\prod_{i=1}^{n-1}\lambda_i\right)
-\sum_{i=1}^{n}
-\frac{e^{-\lambda_i t}}
-{\displaystyle\prod_{\substack{j=1\\j\neq i}}^{n}
-(\lambda_j-\lambda_i)}
-$$
+$$ N_n(t)=N_1(0)\left(\prod_{i=1}^{n-1}\lambda_i\right)\sum_{i=1}^{n}\frac{e^{-\lambda_i t}}{\prod_{\substack{j=1\\j\neq i}}^{n}(\lambda_j-\lambda_i)} $$
 
 The Bateman equations provide an analytical framework for investigating the evolution of interconnected radioactive systems.
 
@@ -117,9 +91,7 @@ The Bateman equations provide an analytical framework for investigating the evol
 
 The activity of each isotope is calculated using:
 
-$$
-A_i(t)=\lambda_iN_i(t)
-$$
+$$ A_i(t)=\lambda_iN_i(t) $$
 
 Activity is measured in becquerels (Bq), where one becquerel corresponds to one nuclear decay per second.
 
@@ -131,12 +103,7 @@ The initial investigation examines the population and activity of protactinium-2
 
 For a two-isotope system, the Bateman solution reduces to:
 
-$$
-N_2(t)=
-\frac{\lambda_1N_1(0)}
-{\lambda_2-\lambda_1}
-\left(e^{-\lambda_1t}-e^{-\lambda_2t}\right)
-$$
+$$ N_2(t)=\frac{\lambda_1N_1(0)}{\lambda_2-\lambda_1}\left(e^{-\lambda_1t}-e^{-\lambda_2t}\right) $$
 
 ### Population Evolution
 
@@ -160,11 +127,11 @@ The model predicts:
 
 The maximum occurs when:
 
-$$
-\lambda_1N_1=\lambda_2N_2
-$$
+$$ \lambda_1N_1=\lambda_2N_2 $$
 
 Because the parent half-life is much longer than the daughter half-life, the system approaches secular equilibrium.
+
+Following the initial build-up period, the daughter activity closely follows the activity of the parent isotope.
 
 ---
 
@@ -217,6 +184,8 @@ Uranium-234 becomes the dominant isotope within the simplified model because its
 
 The model also predicts the gradual production of thorium-230, radium-226 and radon-222.
 
+The population of each isotope is governed by the balance between its production rate and its own radioactive decay rate.
+
 ---
 
 ## 6. Radioactive Activity Analysis
@@ -224,6 +193,10 @@ The model also predicts the gradual production of thorium-230, radium-226 and ra
 Isotope population and radioactive activity are distinct physical quantities.
 
 An isotope with a relatively small population may exhibit substantial activity if its decay constant is sufficiently large.
+
+The relationship between population and activity is:
+
+$$ A=\lambda N $$
 
 ### Short-Term Activity
 
@@ -244,17 +217,21 @@ The activity analysis demonstrates that:
 
 These results highlight why isotope abundance alone is insufficient to characterise radioactive activity.
 
+Logarithmic plots are particularly useful for comparing radioactive activities spanning several orders of magnitude.
+
 ---
 
 ## 7. Predicted Sample Composition After 60 Years
 
 The mass of each isotope is determined from its calculated population:
 
-$$
-m_i(t)=\frac{N_i(t)}{N_A}M_i
-$$
+$$ m_i(t)=\frac{N_i(t)}{N_A}M_i $$
 
-where $M_i$ represents the isotope molar mass.
+where:
+
+- $N_i(t)$ represents the calculated isotope population.
+- $N_A$ is Avogadro's constant.
+- $M_i$ represents the isotope molar mass.
 
 After 60 years, the simplified model predicts:
 
@@ -305,6 +282,8 @@ radioactive-decay-chain-modelling/
 |-- activity_short.png
 |-- activity_long.png
 ```
+
+The repository contains the Python implementation, scientific visualisations and documentation of the mathematical framework and physical findings.
 
 ---
 
@@ -360,6 +339,8 @@ Run the computational model:
 python3 decay_chain.py
 ```
 
+The Python script evaluates the isotope populations and activities over the selected timescales and generates the corresponding scientific visualisations.
+
 ---
 
 ## 12. Model Assumptions and Limitations
@@ -374,7 +355,11 @@ The investigation assumes:
 
 The model does not account for all physical branching ratios, subsequent radon daughter isotopes or material transport processes.
 
+In particular, the implemented sequential treatment of protactinium-234m and protactinium-234 is a simplification of the physical decay network.
+
 Analytical expressions involving widely separated decay constants may also introduce floating-point precision limitations, particularly when evaluating very small populations over extended timescales.
+
+Consequently, the results should be interpreted within the assumptions of the implemented model.
 
 ---
 
@@ -400,7 +385,9 @@ This project demonstrates the application of analytical mathematics and computat
 
 Using the Bateman equations, the investigation reproduces characteristic radioactive decay behaviour, including daughter isotope accumulation, equilibrium, sequential decay and long-term population evolution.
 
-The results highlight the importance of radioactive half-life in determining isotope populations and activities across multiple physical timescales.
+The daughter isotope population and activity reach a maximum at approximately 17.2 minutes, demonstrating the balance between isotope production and radioactive decay.
+
+Extending the model to 100 years illustrates the importance of isotope half-life in determining long-term population evolution. After 60 years, uranium-234 is predicted to dominate the sample composition.
 
 The project combines theoretical physics, mathematical modelling, scientific programming and critical interpretation of computational results.
 
@@ -408,11 +395,11 @@ The project combines theoretical physics, mathematical modelling, scientific pro
 
 ## References
 
-1. H. Bateman, The Solution of a System of Differential Equations Occurring in the Theory of Radioactive Transformations, 1910.
-2. K. S. Krane, Introductory Nuclear Physics, Wiley, 1987.
-3. J. Lilley, Nuclear Physics: Principles and Applications, Wiley, 2001.
-4. International Atomic Energy Agency, Live Chart of Nuclides.
-5. National Nuclear Data Center, Brookhaven National Laboratory.
+1. H. Bateman, *The Solution of a System of Differential Equations Occurring in the Theory of Radioactive Transformations*, 1910.
+2. K. S. Krane, *Introductory Nuclear Physics*, Wiley, 1987.
+3. J. Lilley, *Nuclear Physics: Principles and Applications*, Wiley, 2001.
+4. International Atomic Energy Agency, [Live Chart of Nuclides](https://www-nds.iaea.org/).
+5. National Nuclear Data Center, [Brookhaven National Laboratory](https://www.nndc.bnl.gov/).
 
 ---
 
@@ -423,6 +410,6 @@ The project combines theoretical physics, mathematical modelling, scientific pro
 BSc (Hons) Physics with Astrophysics  
 Queen Mary University of London
 
-Research interests: astrophysics, quantum mechanics, black hole physics, general relativity and scientific computing.
+Research interests: astrophysics, quantum mechanics, black hole physics, general relativity, gravitational waves and scientific computing.
 
 [LinkedIn](https://www.linkedin.com/in/cescalx) | [GitHub](https://github.com/cescalx)
